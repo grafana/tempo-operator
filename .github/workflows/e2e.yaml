@@ -140,7 +140,7 @@ jobs:
         fi
 
         make opm
-        export BUNDLE_IMGS=ghcr.io/grafana-community/tempo-operator/tempo-operator-bundle:v${LATEST_VERSION},${IMG_PREFIX}/tempo-operator-bundle:v${OPERATOR_VERSION}
+        export BUNDLE_IMGS=ghcr.io/grafana/tempo-operator/tempo-operator-bundle:v${LATEST_VERSION},${IMG_PREFIX}/tempo-operator-bundle:v${OPERATOR_VERSION}
         make bundle docker-build docker-push bundle-build bundle-push catalog-build catalog-push
         echo "run-upgrade=true" >> "$GITHUB_OUTPUT"
       env:

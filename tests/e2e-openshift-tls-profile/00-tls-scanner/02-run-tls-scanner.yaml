@@ -60,7 +60,7 @@ spec:
   serviceAccountName: tls-scanner
   containers:
   - name: tls-scanner
-    image: ghcr.io/grafana-community/tempo-operator/test-utils:sha-e9b1e73
+    image: ghcr.io/grafana/tempo-operator/test-utils:sha-e9b1e73
     env:
     - name: NAMESPACE
       valueFrom:

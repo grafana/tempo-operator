@@ -23,7 +23,7 @@ export IMG_PREFIX=docker.io/${USER}  # specify a container registry with push pe
 export OPERATOR_VERSION=100.0.0
 kubectl wait --for=create packagemanifest/tempo-operator -n olm --timeout=5m
 export LATEST_VERSION=v$(kubectl get packagemanifest tempo-operator -n olm -o jsonpath='{.status.channels[?(@.name=="alpha")].currentCSVDesc.version}')
-export BUNDLE_IMGS=ghcr.io/grafana-community/tempo-operator/tempo-operator-bundle:${LATEST_VERSION},${IMG_PREFIX}/tempo-operator-bundle:v${OPERATOR_VERSION}
+export BUNDLE_IMGS=ghcr.io/grafana/tempo-operator/tempo-operator-bundle:${LATEST_VERSION},${IMG_PREFIX}/tempo-operator-bundle:v${OPERATOR_VERSION}
 make bundle docker-build docker-push bundle-build bundle-push catalog-build catalog-push
 
 sed -i "s@localregistry:5000@${IMG_PREFIX}@g" tests/e2e-upgrade/upgrade/10-setup-olm.yaml

@@ -372,7 +372,7 @@ spec:
     spec:
       containers:
       - name: telemetrygen
-        image: ghcr.io/grafana-community/tempo-operator/test-utils:main
+        image: ghcr.io/grafana/tempo-operator/test-utils:main
         command:
         - telemetrygen
         - traces
@@ -408,7 +408,7 @@ spec:
     spec:
       containers:
       - name: verify-traces-jaegerui
-        image: ghcr.io/grafana-community/tempo-operator/test-utils:main
+        image: ghcr.io/grafana/tempo-operator/test-utils:main
         command:
         - /bin/bash
         - -eux
@@ -442,7 +442,7 @@ spec:
     spec:
       containers:
       - name: verify-traces-traceql
-        image: ghcr.io/grafana-community/tempo-operator/test-utils:main
+        image: ghcr.io/grafana/tempo-operator/test-utils:main
         command:
         - /bin/bash
         - -eux
