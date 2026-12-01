@@ -3,10 +3,10 @@ package operator
 import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	configv1alpha1 "github.com/grafana/tempo-operator/api/config/v1alpha1"
-	"github.com/grafana/tempo-operator/internal/manifests/manifestutils"
-	"github.com/grafana/tempo-operator/internal/manifests/networkpolicies"
-	"github.com/grafana/tempo-operator/internal/manifests/operator/prometheus"
+	configv1alpha1 "github.com/grafana-community/tempo-operator/api/config/v1alpha1"
+	"github.com/grafana-community/tempo-operator/internal/manifests/manifestutils"
+	"github.com/grafana-community/tempo-operator/internal/manifests/networkpolicies"
+	"github.com/grafana-community/tempo-operator/internal/manifests/operator/prometheus"
 )
 
 // BuildAll generates manifests for all enabled features of the operator.

@@ -18,8 +18,8 @@ import (
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	tempov1alpha1 "github.com/grafana/tempo-operator/api/tempo/v1alpha1"
-	"github.com/grafana/tempo-operator/cmd/gather/config"
+	tempov1alpha1 "github.com/grafana-community/tempo-operator/api/tempo/v1alpha1"
+	"github.com/grafana-community/tempo-operator/cmd/gather/config"
 
 	routev1 "github.com/openshift/api/route/v1"
 	monitoringv1 "github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring/v1"

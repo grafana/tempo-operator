@@ -10,8 +10,8 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	configv1alpha1 "github.com/grafana/tempo-operator/api/config/v1alpha1"
-	"github.com/grafana/tempo-operator/api/tempo/v1alpha1"
+	configv1alpha1 "github.com/grafana-community/tempo-operator/api/config/v1alpha1"
+	"github.com/grafana-community/tempo-operator/api/tempo/v1alpha1"
 )
 
 func TestBuildAll(t *testing.T) {

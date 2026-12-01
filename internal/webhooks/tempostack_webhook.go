@@ -23,13 +23,13 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
 	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
 
-	configv1alpha1 "github.com/grafana/tempo-operator/api/config/v1alpha1"
-	"github.com/grafana/tempo-operator/api/tempo/v1alpha1"
-	"github.com/grafana/tempo-operator/internal/autodetect"
-	"github.com/grafana/tempo-operator/internal/handlers/storage"
-	"github.com/grafana/tempo-operator/internal/manifests/manifestutils"
-	"github.com/grafana/tempo-operator/internal/manifests/naming"
-	"github.com/grafana/tempo-operator/internal/status"
+	configv1alpha1 "github.com/grafana-community/tempo-operator/api/config/v1alpha1"
+	"github.com/grafana-community/tempo-operator/api/tempo/v1alpha1"
+	"github.com/grafana-community/tempo-operator/internal/autodetect"
+	"github.com/grafana-community/tempo-operator/internal/handlers/storage"
+	"github.com/grafana-community/tempo-operator/internal/manifests/manifestutils"
+	"github.com/grafana-community/tempo-operator/internal/manifests/naming"
+	"github.com/grafana-community/tempo-operator/internal/status"
 )
 
 var (

@@ -3,7 +3,7 @@ package upgrade
 import (
 	"context"
 
-	"github.com/grafana/tempo-operator/api/tempo/v1alpha1"
+	"github.com/grafana-community/tempo-operator/api/tempo/v1alpha1"
 )
 
 // Switch thanos-querier port to tenancy-enabled port.

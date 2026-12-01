@@ -22,13 +22,13 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/log"
 	"sigs.k8s.io/controller-runtime/pkg/predicate"
 
-	configv1alpha1 "github.com/grafana/tempo-operator/api/config/v1alpha1"
-	"github.com/grafana/tempo-operator/api/tempo/v1alpha1"
-	"github.com/grafana/tempo-operator/internal/handlers/gateway"
-	"github.com/grafana/tempo-operator/internal/manifests"
-	"github.com/grafana/tempo-operator/internal/manifests/manifestutils"
-	"github.com/grafana/tempo-operator/internal/status"
-	"github.com/grafana/tempo-operator/internal/webhooks"
+	configv1alpha1 "github.com/grafana-community/tempo-operator/api/config/v1alpha1"
+	"github.com/grafana-community/tempo-operator/api/tempo/v1alpha1"
+	"github.com/grafana-community/tempo-operator/internal/handlers/gateway"
+	"github.com/grafana-community/tempo-operator/internal/manifests"
+	"github.com/grafana-community/tempo-operator/internal/manifests/manifestutils"
+	"github.com/grafana-community/tempo-operator/internal/status"
+	"github.com/grafana-community/tempo-operator/internal/webhooks"
 )
 
 // Predicates originally from https://github.com/grafana/loki/blob/c4c0b7b833ed1ba45f613494748e25208c37beb5/operator/internal/controller/loki/lokistack_controller.go

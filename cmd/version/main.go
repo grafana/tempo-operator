@@ -6,7 +6,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/grafana/tempo-operator/internal/version"
+	"github.com/grafana-community/tempo-operator/internal/version"
 )
 
 // NewVersionCommand returns a new version command.

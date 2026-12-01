@@ -20,9 +20,9 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/metrics/filters"
 	"sigs.k8s.io/controller-runtime/pkg/webhook"
 
-	configv1alpha1 "github.com/grafana/tempo-operator/api/config/v1alpha1"
-	"github.com/grafana/tempo-operator/internal/envconfig"
-	"github.com/grafana/tempo-operator/internal/tlsprofile"
+	configv1alpha1 "github.com/grafana-community/tempo-operator/api/config/v1alpha1"
+	"github.com/grafana-community/tempo-operator/internal/envconfig"
+	"github.com/grafana-community/tempo-operator/internal/tlsprofile"
 )
 
 var errConfigFileLoading = errors.New("could not read file at path")

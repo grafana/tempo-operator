@@ -3,7 +3,7 @@ package cloudcredentials
 import (
 	"os"
 
-	"github.com/grafana/tempo-operator/internal/manifests/manifestutils"
+	"github.com/grafana-community/tempo-operator/internal/manifests/manifestutils"
 )
 
 // DiscoverTokenCCOAuthConfig return a token config based on the env variables.

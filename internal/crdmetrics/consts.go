@@ -1,7 +1,7 @@
 package crdmetrics
 
 const (
-	meterName = "grafana/tempo-operator"
+	meterName = "grafana-community/tempo-operator"
 )
 
 // Metric labels

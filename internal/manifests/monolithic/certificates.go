@@ -13,12 +13,12 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	ctrlutil "sigs.k8s.io/controller-runtime/pkg/controller/controllerutil"
 
-	configv1alpha1 "github.com/grafana/tempo-operator/api/config/v1alpha1"
-	"github.com/grafana/tempo-operator/api/tempo/v1alpha1"
-	"github.com/grafana/tempo-operator/internal/certrotation"
-	"github.com/grafana/tempo-operator/internal/certrotation/handlers"
-	"github.com/grafana/tempo-operator/internal/manifests"
-	"github.com/grafana/tempo-operator/internal/manifests/manifestutils"
+	configv1alpha1 "github.com/grafana-community/tempo-operator/api/config/v1alpha1"
+	"github.com/grafana-community/tempo-operator/api/tempo/v1alpha1"
+	"github.com/grafana-community/tempo-operator/internal/certrotation"
+	"github.com/grafana-community/tempo-operator/internal/certrotation/handlers"
+	"github.com/grafana-community/tempo-operator/internal/manifests"
+	"github.com/grafana-community/tempo-operator/internal/manifests/manifestutils"
 )
 
 // CreateOrRotateCertificates handles the TempoStack client and serving certificate creation and rotation

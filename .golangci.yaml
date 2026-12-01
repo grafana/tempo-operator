@@ -36,7 +36,7 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/grafana/tempo-operator
+        - github.com/grafana-community/tempo-operator
   exclusions:
     generated: lax
     paths:

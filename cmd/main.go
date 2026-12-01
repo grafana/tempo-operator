@@ -4,11 +4,11 @@ import (
 	"flag"
 	"os"
 
-	"github.com/grafana/tempo-operator/cmd/generate"
-	"github.com/grafana/tempo-operator/cmd/root"
-	"github.com/grafana/tempo-operator/cmd/start"
-	"github.com/grafana/tempo-operator/cmd/version"
-	"github.com/grafana/tempo-operator/internal/logging"
+	"github.com/grafana-community/tempo-operator/cmd/generate"
+	"github.com/grafana-community/tempo-operator/cmd/root"
+	"github.com/grafana-community/tempo-operator/cmd/start"
+	"github.com/grafana-community/tempo-operator/cmd/version"
+	"github.com/grafana-community/tempo-operator/internal/logging"
 )
 
 func main() {
