@@ -1,0 +1,8 @@
+change_type: breaking
+component: operator
+note: The Tempo Operator repository moved from `grafana/tempo-operator` to `grafana-community/tempo-operator`.
+issues: [1721]
+subtext: |
+  New container images will be published under `ghcr.io/grafana-community/tempo-operator`. Previously published images are available at their original location.
+  If you pin the operator's `main` image, update the reference to `ghcr.io/grafana-community/tempo-operator/tempo-operator:main`.
+  If you import the Go module, update your imports to `github.com/grafana-community/tempo-operator`.
