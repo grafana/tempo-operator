@@ -1,4 +1,4 @@
-module github.com/grafana/tempo-operator
+module github.com/grafana-community/tempo-operator
 
 go 1.26.10
 

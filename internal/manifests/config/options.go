@@ -3,7 +3,7 @@ package config
 import (
 	"time"
 
-	"github.com/grafana/tempo-operator/internal/manifests/manifestutils"
+	"github.com/grafana-community/tempo-operator/internal/manifests/manifestutils"
 )
 
 // options holds the configuration template options.

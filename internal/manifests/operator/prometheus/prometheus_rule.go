@@ -11,7 +11,7 @@ import (
 	"k8s.io/apimachinery/pkg/labels"
 	"k8s.io/apimachinery/pkg/util/yaml"
 
-	"github.com/grafana/tempo-operator/internal/manifests/manifestutils"
+	"github.com/grafana-community/tempo-operator/internal/manifests/manifestutils"
 )
 
 var (
@@ -23,7 +23,7 @@ var (
 
 const (
 	// RunbookDefaultURL is the default url for the documentation of the Prometheus Operator alerts.
-	RunbookDefaultURL = "https://github.com/grafana/tempo-operator/blob/main/operations/runbook.md"
+	RunbookDefaultURL = "https://github.com/grafana-community/tempo-operator/blob/main/operations/runbook.md"
 )
 
 // Options is used to configure Prometheus Alerts.

@@ -8,7 +8,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/apimachinery/pkg/api/resource"
 
-	"github.com/grafana/tempo-operator/api/tempo/v1alpha1"
+	"github.com/grafana-community/tempo-operator/api/tempo/v1alpha1"
 )
 
 func TestGetSizeProfile(t *testing.T) {

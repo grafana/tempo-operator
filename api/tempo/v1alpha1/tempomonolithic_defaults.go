@@ -11,7 +11,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/utils/ptr"
 
-	configv1alpha1 "github.com/grafana/tempo-operator/api/config/v1alpha1"
+	configv1alpha1 "github.com/grafana-community/tempo-operator/api/config/v1alpha1"
 )
 
 var (

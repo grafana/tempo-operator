@@ -8,7 +8,7 @@ import (
 	corev1 "k8s.io/api/core/v1"
 	"k8s.io/utils/ptr"
 
-	"github.com/grafana/tempo-operator/api/tempo/v1alpha1"
+	"github.com/grafana-community/tempo-operator/api/tempo/v1alpha1"
 )
 
 func configureAzureStaticTokenStorage(pod *corev1.PodSpec, containerName string, storageSecretName string) error {

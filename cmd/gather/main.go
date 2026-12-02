@@ -31,10 +31,10 @@ import (
 	k8sruntime "k8s.io/apimachinery/pkg/runtime"
 	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
 
-	tempov1alpha1 "github.com/grafana/tempo-operator/api/tempo/v1alpha1"
+	tempov1alpha1 "github.com/grafana-community/tempo-operator/api/tempo/v1alpha1"
 
-	"github.com/grafana/tempo-operator/cmd/gather/cluster"
-	"github.com/grafana/tempo-operator/cmd/gather/config"
+	"github.com/grafana-community/tempo-operator/cmd/gather/cluster"
+	"github.com/grafana-community/tempo-operator/cmd/gather/config"
 )
 
 var scheme *k8sruntime.Scheme

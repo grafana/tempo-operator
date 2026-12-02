@@ -6,7 +6,7 @@ The release is driven from your machine with the scripts in `hack/release/`, usi
 GitHub credentials. You need:
 
 * An authenticated [`gh`](https://cli.github.com/) (`gh auth login`), plus `go` and `make`.
-* Write access to `grafana/tempo-operator`: the release branch is pushed to the repository itself.
+* Write access to `grafana-community/tempo-operator`: the release branch is pushed to the repository itself.
   Commit signing has to be configured, it is required on every branch.
 * Your GitHub user listed in `operators/tempo-operator/ci.yaml` of
   [k8s-operatorhub/community-operators](https://github.com/k8s-operatorhub/community-operators)

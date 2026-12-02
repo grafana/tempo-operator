@@ -4,7 +4,7 @@ This is a Kubernetes operator for [Grafana Tempo](https://github.com/grafana/tem
 
 
 > [!IMPORTANT]
-> On **December 1, 2026**, this repository will move from [grafana/tempo-operator](https://github.com/grafana/tempo-operator) to [grafana-community/tempo-operator](https://github.com/grafana-community/tempo-operator).
+> On **December 1, 2026**, this repository was moved from [grafana/tempo-operator](https://github.com/grafana/tempo-operator) to [grafana-community/tempo-operator](https://github.com/grafana-community/tempo-operator).
 >
 > Existing container images will remain available at their current location. New images will be published at the new location, and the Go module path will be updated to match.
 >

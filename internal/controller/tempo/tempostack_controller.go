@@ -27,15 +27,15 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/handler"
 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
 
-	configv1alpha1 "github.com/grafana/tempo-operator/api/config/v1alpha1"
-	"github.com/grafana/tempo-operator/api/tempo/v1alpha1"
-	"github.com/grafana/tempo-operator/internal/certrotation"
-	"github.com/grafana/tempo-operator/internal/certrotation/handlers"
-	"github.com/grafana/tempo-operator/internal/manifests/cloudcredentials"
-	"github.com/grafana/tempo-operator/internal/manifests/manifestutils"
-	"github.com/grafana/tempo-operator/internal/status"
-	"github.com/grafana/tempo-operator/internal/upgrade"
-	"github.com/grafana/tempo-operator/internal/version"
+	configv1alpha1 "github.com/grafana-community/tempo-operator/api/config/v1alpha1"
+	"github.com/grafana-community/tempo-operator/api/tempo/v1alpha1"
+	"github.com/grafana-community/tempo-operator/internal/certrotation"
+	"github.com/grafana-community/tempo-operator/internal/certrotation/handlers"
+	"github.com/grafana-community/tempo-operator/internal/manifests/cloudcredentials"
+	"github.com/grafana-community/tempo-operator/internal/manifests/manifestutils"
+	"github.com/grafana-community/tempo-operator/internal/status"
+	"github.com/grafana-community/tempo-operator/internal/upgrade"
+	"github.com/grafana-community/tempo-operator/internal/version"
 )
 
 const (

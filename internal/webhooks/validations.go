@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/grafana/tempo-operator/internal/manifests/gateway"
+	"github.com/grafana-community/tempo-operator/internal/manifests/gateway"
 
 	authenticationv1 "k8s.io/api/authentication/v1"
 	authorizationv1 "k8s.io/api/authorization/v1"

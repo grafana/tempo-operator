@@ -15,12 +15,12 @@ import (
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/grafana/tempo-operator/api/tempo/v1alpha1"
-	"github.com/grafana/tempo-operator/cmd/root"
-	"github.com/grafana/tempo-operator/internal/manifests"
-	"github.com/grafana/tempo-operator/internal/manifests/manifestutils"
-	"github.com/grafana/tempo-operator/internal/tlsprofile"
-	"github.com/grafana/tempo-operator/internal/webhooks"
+	"github.com/grafana-community/tempo-operator/api/tempo/v1alpha1"
+	"github.com/grafana-community/tempo-operator/cmd/root"
+	"github.com/grafana-community/tempo-operator/internal/manifests"
+	"github.com/grafana-community/tempo-operator/internal/manifests/manifestutils"
+	"github.com/grafana-community/tempo-operator/internal/tlsprofile"
+	"github.com/grafana-community/tempo-operator/internal/webhooks"
 )
 
 // yamlOrJsonDecoderBufferSize determines how far into the stream

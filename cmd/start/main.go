@@ -17,12 +17,12 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/healthz"
 	"sigs.k8s.io/controller-runtime/pkg/manager"
 
-	configv1alpha1 "github.com/grafana/tempo-operator/api/config/v1alpha1"
-	"github.com/grafana/tempo-operator/cmd/root"
-	controllers "github.com/grafana/tempo-operator/internal/controller/tempo"
-	"github.com/grafana/tempo-operator/internal/crdmetrics"
-	"github.com/grafana/tempo-operator/internal/version"
-	"github.com/grafana/tempo-operator/internal/webhooks"
+	configv1alpha1 "github.com/grafana-community/tempo-operator/api/config/v1alpha1"
+	"github.com/grafana-community/tempo-operator/cmd/root"
+	controllers "github.com/grafana-community/tempo-operator/internal/controller/tempo"
+	"github.com/grafana-community/tempo-operator/internal/crdmetrics"
+	"github.com/grafana-community/tempo-operator/internal/version"
+	"github.com/grafana-community/tempo-operator/internal/webhooks"
 	//+kubebuilder:scaffold:imports
 )
 
@@ -33,7 +33,7 @@ func start(c *cobra.Command, args []string) {
 	version := version.Get()
 
 	if ctrlConfig.Distribution != "openshift" {
-		setupLog.Info("Starting December 1, 2026, new operator images will be published at ghcr.io/grafana-community/tempo-operator/tempo-operator. Existing images will remain available at the old location. For more information, see this issue: https://github.com/grafana/tempo-operator/issues/1721")
+		setupLog.Info("Starting December 1, 2026, new operator images will be published at ghcr.io/grafana-community/tempo-operator/tempo-operator. Existing images will remain available at the old location. For more information, see this issue: https://github.com/grafana-community/tempo-operator/issues/1721")
 	}
 
 	// Create a cancellable context for graceful shutdown on TLS profile changes

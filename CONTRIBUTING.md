@@ -82,7 +82,7 @@ The `manifests` target will update the image locations and versions of files in 
 ### Using OLM
 Install latest released version:
 ```
-IMG_PREFIX=ghcr.io/grafana/tempo-operator OPERATOR_VERSION=old_xyz make olm-deploy
+IMG_PREFIX=ghcr.io/grafana-community/tempo-operator OPERATOR_VERSION=old_xyz make olm-deploy
 ```
 
 Build and push operator and bundle image to a container registry:
@@ -98,7 +98,7 @@ IMG_PREFIX=docker.io/your_username OPERATOR_VERSION=x.y.z make olm-upgrade
 ### Using Manifests
 Install latest released version:
 ```
-kubectl apply -f https://github.com/grafana/tempo-operator/releases/latest/download/tempo-operator.yaml
+kubectl apply -f https://github.com/grafana-community/tempo-operator/releases/latest/download/tempo-operator.yaml
 ```
 
 Build and push operator to a container registry:

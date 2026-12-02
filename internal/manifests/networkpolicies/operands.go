@@ -3,7 +3,7 @@ package networkpolicies
 import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/grafana/tempo-operator/internal/manifests/manifestutils"
+	"github.com/grafana-community/tempo-operator/internal/manifests/manifestutils"
 )
 
 // GenerateOperandPolicies to limit network access.
