@@ -7,7 +7,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/labels"
 
-	"github.com/grafana/tempo-operator/internal/manifests/manifestutils"
+	"github.com/grafana-community/tempo-operator/internal/manifests/manifestutils"
 )
 
 func TestPrometheusRule(t *testing.T) {

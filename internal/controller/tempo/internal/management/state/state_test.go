@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	tempov1alpha1 "github.com/grafana/tempo-operator/api/tempo/v1alpha1"
-	"github.com/grafana/tempo-operator/internal/controller/tempo/internal/management/state"
+	tempov1alpha1 "github.com/grafana-community/tempo-operator/api/tempo/v1alpha1"
+	"github.com/grafana-community/tempo-operator/internal/controller/tempo/internal/management/state"
 
 	"github.com/stretchr/testify/require"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"

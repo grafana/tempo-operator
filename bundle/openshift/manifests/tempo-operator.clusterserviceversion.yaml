@@ -73,7 +73,7 @@ metadata:
       ]
     capabilities: Deep Insights
     categories: Logging & Tracing,Monitoring,Observability
-    containerImage: ghcr.io/grafana/tempo-operator/tempo-operator:v0.24.0
+    containerImage: ghcr.io/grafana-community/tempo-operator/tempo-operator:v0.24.0
     createdAt: "2026-11-20T14:41:39Z"
     description: Create and manage deployments of Tempo, a high-scale distributed
       tracing backend.
@@ -81,7 +81,7 @@ metadata:
     operatorframework.io/suggested-namespace: tempo-operator-system
     operators.operatorframework.io/builder: operator-sdk-v1.36.0
     operators.operatorframework.io/project_layout: go.kubebuilder.io/v4
-    repository: https://github.com/grafana/tempo-operator
+    repository: https://github.com/grafana-community/tempo-operator
     support: Grafana Tempo Operator SIG
   name: tempo-operator.v0.24.0
   namespace: placeholder
@@ -1880,7 +1880,7 @@ spec:
                   value: openshift.route,openshift.servingCertsService,openshift.oauthProxy,openshift.noAuthWarning,openshift.clusterTLSPolicy,prometheusOperator,observability.metrics.createServiceMonitors,observability.metrics.createPrometheusRules
                 - name: DEFAULT_POD_SECURITY_CONTEXT
                   value: '{}'
-                image: ghcr.io/grafana/tempo-operator/tempo-operator:v0.24.0
+                image: ghcr.io/grafana-community/tempo-operator/tempo-operator:v0.24.0
                 livenessProbe:
                   httpGet:
                     path: /healthz
@@ -1981,7 +1981,7 @@ spec:
   - database
   links:
   - name: Tempo Operator
-    url: https://github.com/grafana/tempo-operator
+    url: https://github.com/grafana-community/tempo-operator
   maintainers:
   - email: ruben.vp8510@gmail.com
     name: Ruben Vargas

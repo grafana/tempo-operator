@@ -7,7 +7,7 @@ import (
 	"github.com/imdario/mergo"
 	corev1 "k8s.io/api/core/v1"
 
-	"github.com/grafana/tempo-operator/api/tempo/v1alpha1"
+	"github.com/grafana-community/tempo-operator/api/tempo/v1alpha1"
 )
 
 // PatchTracingEnvConfiguration configures OTEL SDK via environment variables if

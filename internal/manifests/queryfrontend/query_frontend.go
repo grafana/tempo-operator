@@ -17,11 +17,11 @@ import (
 	"k8s.io/apimachinery/pkg/util/intstr"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	"github.com/grafana/tempo-operator/api/tempo/v1alpha1"
-	"github.com/grafana/tempo-operator/internal/manifests/manifestutils"
-	"github.com/grafana/tempo-operator/internal/manifests/memberlist"
-	"github.com/grafana/tempo-operator/internal/manifests/naming"
-	"github.com/grafana/tempo-operator/internal/manifests/oauthproxy"
+	"github.com/grafana-community/tempo-operator/api/tempo/v1alpha1"
+	"github.com/grafana-community/tempo-operator/internal/manifests/manifestutils"
+	"github.com/grafana-community/tempo-operator/internal/manifests/memberlist"
+	"github.com/grafana-community/tempo-operator/internal/manifests/naming"
+	"github.com/grafana-community/tempo-operator/internal/manifests/oauthproxy"
 )
 
 const (
@@ -396,7 +396,7 @@ func deployment(params manifestutils.Params) (*appsv1.Deployment, error) {
 }
 
 func enableMonitoringTab(tempo v1alpha1.TempoStack, jaegerQueryContainer corev1.Container) (corev1.Container, error) {
-	// TODO (pavolloffay) disable/enable monitoring tab https://github.com/grafana/tempo-operator/issues/464
+	// TODO (pavolloffay) disable/enable monitoring tab https://github.com/grafana-community/tempo-operator/issues/464
 	container := corev1.Container{
 		Env: []corev1.EnvVar{
 			{

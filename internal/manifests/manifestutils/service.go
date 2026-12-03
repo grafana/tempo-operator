@@ -5,7 +5,7 @@ import (
 	"github.com/imdario/mergo"
 	corev1 "k8s.io/api/core/v1"
 
-	"github.com/grafana/tempo-operator/internal/manifests/naming"
+	"github.com/grafana-community/tempo-operator/internal/manifests/naming"
 )
 
 // ConfigureServiceCAByContainerName modify the PodSpec adding the volumes and volumeMounts to the specified containers.

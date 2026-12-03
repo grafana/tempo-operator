@@ -4,7 +4,7 @@ import (
 	monitoringv1 "github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring/v1"
 	k8slabels "k8s.io/apimachinery/pkg/labels"
 
-	"github.com/grafana/tempo-operator/internal/manifests/alerts"
+	"github.com/grafana-community/tempo-operator/internal/manifests/alerts"
 )
 
 // BuildPrometheusRules creates a PrometheusRule object.

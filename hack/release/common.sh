@@ -1,7 +1,7 @@
 #!/bin/bash
 # Shared helpers for the release scripts in this directory.
 
-UPSTREAM_REPO="grafana/tempo-operator"
+UPSTREAM_REPO="grafana-community/tempo-operator"
 
 info() { echo -e "\033[1;34m==>\033[0m $*"; }
 warn() { echo -e "\033[1;33mwarning:\033[0m $*" >&2; }
