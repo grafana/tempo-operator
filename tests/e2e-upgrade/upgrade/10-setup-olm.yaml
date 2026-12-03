@@ -25,4 +25,4 @@ metadata:
   namespace: chainsaw-operator-upgrade
 spec:
   sourceType: grpc
-  image: localregistry:5000/tempo-operator-catalog:v100.0.0
+  image: localhost:5000/tempo-operator-catalog:v100.0.0
