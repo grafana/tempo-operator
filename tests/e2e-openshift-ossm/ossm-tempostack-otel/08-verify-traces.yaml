@@ -9,7 +9,7 @@ spec:
       serviceAccountName: kiali-service-account
       containers:
       - name: verify-traces
-        image: ghcr.io/grafana/tempo-operator/test-utils:sha-0fc5ef0
+        image: ghcr.io/grafana-community/tempo-operator/test-utils:sha-e21a71a
         command: ["/bin/bash", "-eux", "-c"]
         args:
         - |

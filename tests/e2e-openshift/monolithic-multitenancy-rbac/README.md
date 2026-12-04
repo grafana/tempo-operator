@@ -291,7 +291,7 @@ spec:
     spec:
       containers:
       - name: telemetrygen
-        image: ghcr.io/grafana/tempo-operator/test-utils:main
+        image: ghcr.io/grafana-community/tempo-operator/test-utils:sha-e21a71a
         command:
         - telemetrygen
         - traces
@@ -313,7 +313,7 @@ spec:
     spec:
       containers:
         - name: telemetrygen
-          image: ghcr.io/grafana/tempo-operator/test-utils:main
+          image: ghcr.io/grafana-community/tempo-operator/test-utils:sha-e21a71a
           command:
             - telemetrygen
             - traces
@@ -363,7 +363,7 @@ spec:
       serviceAccountName: tempo-rbac-sa-1
       containers:
       - name: verify-traces
-        image: ghcr.io/grafana/tempo-operator/test-utils:main
+        image: ghcr.io/grafana-community/tempo-operator/test-utils:sha-e21a71a
         command:
         - /bin/bash
         - -eux
@@ -436,7 +436,7 @@ spec:
       serviceAccountName: tempo-rbac-cluster-admin
       containers:
       - name: verify-admin-access
-        image: ghcr.io/grafana/tempo-operator/test-utils:main
+        image: ghcr.io/grafana-community/tempo-operator/test-utils:sha-e21a71a
         command:
         - /bin/bash
         - -eux

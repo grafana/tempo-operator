@@ -94,7 +94,7 @@ spec:
               value: tempo
             - name: MINIO_SECRET_KEY
               value: supersecret
-          image: ghcr.io/grafana/tempo-operator/test-utils:main
+          image: ghcr.io/grafana-community/tempo-operator/test-utils:sha-e21a71a
           name: minio
           ports:
             - containerPort: 9000
@@ -283,7 +283,7 @@ spec:
     spec:
       containers:
       - name: telemetrygen
-        image: ghcr.io/grafana/tempo-operator/test-utils:main
+        image: ghcr.io/grafana-community/tempo-operator/test-utils:sha-e21a71a
         command:
         - telemetrygen
         - traces
@@ -318,7 +318,7 @@ spec:
     spec:
       containers:
       - name: verify-traces
-        image: ghcr.io/grafana/tempo-operator/test-utils:main
+        image: ghcr.io/grafana-community/tempo-operator/test-utils:sha-e21a71a
         command:
         - /bin/bash
         - -eux
