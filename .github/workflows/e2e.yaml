@@ -75,7 +75,6 @@ jobs:
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        fetch-depth: 0
         persist-credentials: false
 
     - name: Set up Go
@@ -83,53 +82,33 @@ jobs:
       with:
         go-version-file: go.mod
 
-    - name: Start kind
-      run: kind create cluster --config kind-${{ matrix.kube-version }}.yaml --wait 5m
-
-    - name: Start a local container registry with TLS
+    - name: Start kind with a local container registry
+      env:
+        KUBE_VERSION: ${{ matrix.kube-version }}
+      # https://kind.sigs.k8s.io/docs/user/local-registry/
       run: |
-        # install mkcert with pinned version and checksum for reproducible builds
-        MKCERT_VERSION=v1.4.4
-        MKCERT_SHA256=6d31c65b03972c6dc4a14ab429f2928300518b26503f58723e532d1b0a3bbb52
-        curl -sLo mkcert "https://github.com/FiloSottile/mkcert/releases/download/${MKCERT_VERSION}/mkcert-${MKCERT_VERSION}-linux-amd64"
-        echo "${MKCERT_SHA256}  mkcert" | sha256sum -c
-        chmod +x mkcert
-        sudo cp mkcert /usr/local/bin/mkcert
+        docker run -d --restart=always -p 127.0.0.1:5000:5000 --network bridge --name kind-registry registry:2
 
-        # create and install root CA in system store
-        sudo mkcert -install
-        sudo systemctl restart docker
+        # let containerd read registry config from /etc/containerd/certs.d
+        cat "kind-${KUBE_VERSION}.yaml" - > /tmp/kind.yaml <<EOF
+        containerdConfigPatches:
+          - |-
+            [plugins."io.containerd.grpc.v1.cri".registry]
+              config_path = "/etc/containerd/certs.d"
+        EOF
+        kind create cluster --config /tmp/kind.yaml --wait 5m
 
-        # copy root CA in kind's system store
-        sudo docker cp "$(sudo mkcert -CAROOT)/rootCA.pem" kind-control-plane:/usr/local/share/ca-certificates/mkcert.crt
-        docker exec kind-control-plane update-ca-certificates
-        docker exec kind-control-plane systemctl restart containerd
+        # resolve localhost:5000 inside the cluster to the registry container
+        docker exec kind-control-plane mkdir -p /etc/containerd/certs.d/localhost:5000
+        echo '[host."http://kind-registry:5000"]' | docker exec -i kind-control-plane cp /dev/stdin /etc/containerd/certs.d/localhost:5000/hosts.toml
+        docker network connect kind kind-registry
 
-        # generate cert for registry
-        mkdir -p /tmp/localregistry/certs
-        sudo mkcert -cert-file /tmp/localregistry/certs/tls.crt -key-file /tmp/localregistry/certs/tls.key localregistry
-
-        # make registry reachable
-        host_ip=$(dig +short "$(hostname)" | head -n1)
-        echo "$host_ip localregistry" | sudo tee -a /etc/hosts
-
-        # start registry
-        docker run -d \
-          --restart=always \
-          --name registry \
-          -v /tmp/localregistry/certs:/certs \
-          -e REGISTRY_HTTP_TLS_CERTIFICATE=/certs/tls.crt \
-          -e REGISTRY_HTTP_TLS_KEY=/certs/tls.key \
-          -p 5000:5000 \
-          registry:2
-
-    - name: Install chainsaw, OLM and minio
+    - name: Install chainsaw and OLM
       run: |
         set -e
         make chainsaw olm-install
 
     - name: Build and push operator and bundle image to local container registry
-      id: build
       run: |
         kubectl wait --for=create packagemanifest/tempo-operator -n olm --timeout=5m
         LATEST_VERSION=$(kubectl get packagemanifest tempo-operator -n olm -o jsonpath='{.status.channels[?(@.name=="alpha")].currentCSVDesc.version}')
@@ -139,20 +118,11 @@ jobs:
           exit 1
         fi
 
-        make opm
         export BUNDLE_IMGS=ghcr.io/grafana/tempo-operator/tempo-operator-bundle:v${LATEST_VERSION},${IMG_PREFIX}/tempo-operator-bundle:v${OPERATOR_VERSION}
         make bundle docker-build docker-push bundle-build bundle-push catalog-build catalog-push
-        echo "run-upgrade=true" >> "$GITHUB_OUTPUT"
       env:
-        IMG_PREFIX: localregistry:5000
+        IMG_PREFIX: localhost:5000
         OPERATOR_VERSION: 100.0.0
 
     - name: Run tests
-      if: steps.build.outputs.run-upgrade == 'true'
       run: make e2e-upgrade
-
-    - name: Collect diagnostics on failure
-      if: failure()
-      run: |
-        echo "=== Operator logs ==="
-        kubectl logs -n tempo-operator-system deployment/tempo-operator-controller
