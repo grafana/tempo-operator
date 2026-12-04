@@ -33,7 +33,7 @@ spec:
   serviceAccountName: tls-scanner
   containers:
   - name: tls-scanner
-    image: ghcr.io/grafana/tempo-operator/test-utils:main
+    image: ghcr.io/grafana-community/tempo-operator/test-utils:sha-e21a71a
     command: ["sleep", "infinity"]
     securityContext:
       privileged: true

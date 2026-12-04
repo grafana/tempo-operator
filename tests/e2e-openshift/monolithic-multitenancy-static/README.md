@@ -66,7 +66,7 @@ spec:
     spec:
       containers:
       - name: hydra
-        image: ghcr.io/grafana/tempo-operator/test-utils:main
+        image: ghcr.io/grafana-community/tempo-operator/test-utils:sha-e21a71a
         command: ["hydra", "serve", "all", "--dev", "--sqa-opt-out"]
         env:
         - name: DSN
@@ -129,7 +129,7 @@ spec:
     spec:
       containers:
       - name: setup-hydra
-        image: ghcr.io/grafana/tempo-operator/test-utils:main
+        image: ghcr.io/grafana-community/tempo-operator/test-utils:sha-e21a71a
         command: ["/bin/bash", "-eux", "-c"]
         args:
         - |
@@ -744,7 +744,7 @@ spec:
     spec:
       containers:
       - name: hydra
-        image: ghcr.io/grafana/tempo-operator/test-utils:main
+        image: ghcr.io/grafana-community/tempo-operator/test-utils:sha-e21a71a
         env:
         - name: DSN
           value: postgres://user:password@postgres:5432/hydra
